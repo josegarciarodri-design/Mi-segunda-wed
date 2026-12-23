@@ -195,6 +195,16 @@ h1 { margin: 6px 0 2px; font-size: 24px; }
   margin-top: 8px;
 }
 
+.partido-goleadores {
+  font-size: 12px;
+  color: var(--texto-suave);
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
 .partido-acciones {
   display: flex;
   gap: 6px;
@@ -280,6 +290,73 @@ h1 { margin: 6px 0 2px; font-size: 24px; }
 
 .tabla-posiciones tr:last-child td { border-bottom: none; }
 
+.ayuda { font-size: 13px; color: var(--texto-suave); margin: 0 0 12px; }
+
+.lista-plantillas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 700px) {
+  .lista-plantillas { grid-template-columns: 1fr 1fr; }
+}
+
+.plantilla-card {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plantilla-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.plantilla-cabecera h4 { margin: 0; font-size: 15px; }
+.plantilla-contador { font-size: 12px; color: var(--texto-suave); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  border-radius: 16px;
+  padding: 4px 8px 4px 10px;
+  font-size: 12px;
+}
+
+.chip-x {
+  border: none;
+  background: transparent;
+  color: var(--rojo);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.plantilla-add { display: flex; gap: 6px; }
+
+.plantilla-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: 14px;
+}
+
 .formulario {
   background: var(--tarjeta);
   border: 1px solid var(--borde);
@@ -327,6 +404,85 @@ h1 { margin: 6px 0 2px; font-size: 24px; }
   background: var(--fondo);
   color: var(--texto);
   font-size: 15px;
+}
+
+.bloque-alineacion,
+.bloque-goleadores {
+  border: 1px dashed var(--borde);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alineacion-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.alineacion-cabecera h4,
+.bloque-goleadores h4 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--acento);
+}
+
+.contador-lineup {
+  display: inline-block;
+  background: var(--acento-suave);
+  color: var(--acento);
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.lineup, .goleadores {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lineup-fila, .gol-fila {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lineup-fila select, .gol-fila select {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: 14px;
+}
+
+.gol-numero {
+  font-size: 12px;
+  color: var(--texto-suave);
+  min-width: 62px;
+}
+
+.hr-check {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.aviso {
+  margin: 0;
+  font-size: 12px;
+  color: var(--texto-suave);
+  font-style: italic;
 }
 
 .form-acciones { display: flex; gap: 8px; }
