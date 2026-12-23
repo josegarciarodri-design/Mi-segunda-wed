@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liga Base Mayabeque | Resultados y Gestión</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor-header">
+      <div>
+        <span class="insignia">Deporte Base · Mayabeque</span>
+        <h1>Liga Base Mayabeque</h1>
+        <p class="subtitulo">Resultados, tabla de posiciones y registro de partidos juveniles</p>
+      </div>
+      <button id="btnTema" class="btn-icono" title="Cambiar tema">🌙</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- Estadísticas rápidas -->
+    <section class="panel-stats" aria-label="Resumen">
+      <div class="stat-card">
+        <span class="stat-numero" id="statPartidos">0</span>
+        <span class="stat-etiqueta">Partidos</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-numero" id="statEquipos">0</span>
+        <span class="stat-etiqueta">Equipos</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-numero" id="statPuntos">0</span>
+        <span class="stat-etiqueta">Goles / Carreras</span>
+      </div>
+    </section>
+
+    <!-- Controles de filtro y búsqueda -->
+    <section class="barra-controles">
+      <div class="filtros" id="filtros">
+        <button class="filtro activo" data-deporte="todos">Todos</button>
+        <button class="filtro" data-deporte="futbol">⚽ Fútbol</button>
+        <button class="filtro" data-deporte="beisbol">⚾ Béisbol</button>
+      </div>
+      <input type="search" id="buscador" placeholder="Buscar equipo o sede..." aria-label="Buscar">
+    </section>
+
+    <!-- Resultados -->
+    <section class="seccion">
+      <h2>📋 Resultados recientes</h2>
+      <div id="listaPartidos" class="grid-partidos"></div>
+      <p id="sinResultados" class="vacio oculto">No hay partidos que coincidan con tu búsqueda.</p>
+    </section>
+
+    <!-- Tabla de posiciones -->
+    <section class="seccion">
+      <h2>🏆 Tabla de posiciones</h2>
+      <div class="tabla-contenedor">
+        <table class="tabla-posiciones">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Equipo</th>
+              <th>PJ</th>
+              <th>PG</th>
+              <th>PE</th>
+              <th>PP</th>
+              <th>PTS</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTabla"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Formulario para nuevo partido -->
+    <section class="seccion">
+      <h2>➕ Registrar nuevo partido</h2>
+      <form id="formPartido" class="formulario">
+        <div class="campo">
+          <label for="deporte">Deporte</label>
+          <select id="deporte" required>
+            <option value="futbol">⚽ Fútbol</option>
+            <option value="beisbol">⚾ Béisbol</option>
+          </select>
+        </div>
+
+        <div class="fila-doble">
+          <div class="campo">
+            <label for="local">Equipo local</label>
+            <input type="text" id="local" placeholder="Ej: Nueva Paz FC" required maxlength="30">
+          </div>
+          <div class="campo">
+            <label for="visitante">Equipo visitante</label>
+            <input type="text" id="visitante" placeholder="Ej: Los Palos" required maxlength="30">
+          </div>
+        </div>
+
+        <div class="fila-doble">
+          <div class="campo">
+            <label for="marcadorLocal">Goles / Carreras local</label>
+            <input type="number" id="marcadorLocal" min="0" max="30" value="0" required>
+          </div>
+          <div class="campo">
+            <label for="marcadorVisitante">Goles / Carreras visitante</label>
+            <input type="number" id="marcadorVisitante" min="0" max="30" value="0" required>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="sede">Sede / Lugar</label>
+          <input type="text" id="sede" placeholder="Ej: Estadio Municipal de Nueva Paz" required maxlength="50">
+        </div>
+
+        <button type="submit" class="btn-primario">Guardar partido</button>
+      </form>
+    </section>
+
+    <div class="acciones-finales">
+      <a href="../index.html" class="btn-secundario">← Volver a mi portafolio</a>
+      <button id="btnReset" class="btn-peligro">Borrar datos guardados</button>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>Proyecto de demostración creado por José García · Los datos se guardan en tu navegador.</p>
+    <p><a href="https://wa.me/5350013066" target="_blank" rel="noopener">Contactar por WhatsApp</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+  </html>
