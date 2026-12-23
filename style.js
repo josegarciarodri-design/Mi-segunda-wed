@@ -1,3 +1,5 @@
+alert("script.js cargado correctamente");
+
 let clics = 0;
 
 function modoOscuro() {
