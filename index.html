@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>José García | Desarrollador Web</title>
+  <title>José García | Versión 2</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -11,6 +11,11 @@
       color: #222;
       margin: 0;
       padding: 20px;
+      transition: 0.3s;
+    }
+    body.oscuro {
+      background: #121212;
+      color: #f1f1f1;
     }
     .tarjeta {
       background: white;
@@ -18,13 +23,23 @@
       margin: 0 auto;
       padding: 25px;
       border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
       text-align: center;
     }
-    h1 {
-      font-size: 24px;
-      color: #0b57d0;
+    body.oscuro .tarjeta {
+      background: #1e1e1e;
     }
+    .etiqueta {
+      display: inline-block;
+      background: #28a745;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 22px; color: #0b57d0; }
+    body.oscuro h1 { color: #8ab4f8; }
     ul {
       list-style-position: inside;
       padding: 0;
@@ -35,48 +50,50 @@
     button {
       background: #007bff;
       color: white;
-      padding: 12px 24px;
+      padding: 12px 20px;
       border: none;
       border-radius: 8px;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
-      margin-top: 15px;
+      margin: 8px 4px 0;
     }
-    button:active {
-      background: #0056b3;
-    }
-    .oculto {
-      display: none;
+    button:active { background: #0056b3; }
+    #contador {
+      font-weight: bold;
+      margin-top: 12px;
+      color: #28a745;
     }
   </style>
 </head>
 <body>
   <div class="tarjeta">
-    <h1 id="saludo">Hola, soy José García</h1>
+    <span class="etiqueta">Versión 2</span>
+    <h1>Hola, soy José García</h1>
     <p>Desarrollador Web en formación desde Cuba 🇨🇺</p>
 
-    <h3>Lo que estoy aprendiendo:</h3>
     <ul>
       <li>HTML básico</li>
       <li>CSS básico</li>
       <li>JavaScript básico</li>
     </ul>
 
-    <button onclick="cambiarEstado()">Ver mensaje</button>
+    <br>
+    <button onclick="modoOscuro()">Modo oscuro / claro</button>
+    <button onclick="sumarClic()">Sumar clic</button>
 
-    <p id="mensaje" class="oculto">
-      ¡Ya domino eventos y lógica básica en JavaScript!
-    </p>
+    <p id="contador">Clics: 0</p>
   </div>
 
   <script>
-    function cambiarEstado() {
-      const parrafo = document.getElementById("mensaje");
-      if (parrafo.classList.contains("oculto")) {
-        parrafo.classList.remove("oculto");
-      } else {
-        parrafo.classList.add("oculto");
-      }
+    let clics = 0;
+
+    function modoOscuro() {
+      document.body.classList.toggle("oscuro");
+    }
+
+    function sumarClic() {
+      clics = clics + 1;
+      document.getElementById("contador").innerText = "Clics: " + clics;
     }
   </script>
 </body>
