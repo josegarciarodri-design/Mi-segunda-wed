@@ -7,27 +7,35 @@
   <style>
   body {
     font-family: Arial, sans-serif;
-    background: #f0f0f0;
+    background: #f0f4f8;
     text-align: center;
-    padding: 20px;
+    padding: 30px 20px;
+    color: #222;
+  }
+  ul {
+    list-style-position: inside; /* Mete las bolitas dentro del centrado */
+    padding: 0;
+    line-height: 1.8;
   }
   button {
     background: #007bff;
     color: white;
-    padding: 10px 20px;
+    padding: 12px 24px;
     border: none;
     border-radius: 8px;
+    font-size: 16px;
+    margin-top: 15px;
   }
   </style>
 </head>
 <body>
-  <h1>Hola, soy futuro desarrollador web</h1>
+  <h1 id="saludo">Hola, soy futuro desarrollador web</h1>
   <p>Estoy aprendiendo desde mi móvil.</p>
   <ul>
   <li>HTML básico</li>
   <li>CSS básico</li>
   <li>JavaScript básico</li>
   </ul>
-  <button onclick="alert('¡Funciona!')">Haz clic</button>
-</body>
-</html>
+  <button onclick="document.getElementById('saludo').innerText = '¡Ya sé modificar la página con JavaScript!'">
+  Haz clic
+  </button>
