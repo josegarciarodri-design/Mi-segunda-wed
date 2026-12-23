@@ -12,7 +12,7 @@
       <div>
         <span class="insignia">Deporte Base · Mayabeque</span>
         <h1>Liga Base Mayabeque</h1>
-        <p class="subtitulo">Resultados, tablas por deporte y gestión de partidos juveniles</p>
+        <p class="subtitulo">Resultados, plantillas, tablas por deporte y gestión de partidos juveniles</p>
       </div>
       <button id="btnTema" class="btn-icono" title="Cambiar tema">🌙</button>
     </div>
@@ -120,6 +120,18 @@
     </section>
 
     <section class="seccion">
+      <h2>👥 Plantillas de equipos</h2>
+      <p class="ayuda">Cada equipo necesita al menos 5 jugadores. Estos nombres se usan al crear partidos y en las tablas de goleadores y jonroneros.</p>
+
+      <div class="plantilla-add" style="margin-bottom:12px">
+        <input type="text" id="nuevoEquipoInput" placeholder="Nombre del nuevo equipo" maxlength="30">
+        <button type="button" class="btn-mini" id="btnNuevoEquipo">＋ Nuevo equipo</button>
+      </div>
+
+      <div id="listaPlantillas" class="lista-plantillas"></div>
+    </section>
+
+    <section class="seccion">
       <h2 id="tituloForm">➕ Registrar nuevo partido</h2>
       <form id="formPartido" class="formulario">
         <div id="indicadorEdicion" class="indicador-edicion oculto">✏️ Editando partido</div>
@@ -135,13 +147,14 @@
         <div class="fila-doble">
           <div class="campo">
             <label for="local">Equipo local</label>
-            <input type="text" id="local" placeholder="Ej: Nueva Paz FC" required maxlength="30">
+            <input type="text" id="local" list="listaEquipos" placeholder="Ej: Nueva Paz FC" required maxlength="30">
           </div>
           <div class="campo">
             <label for="visitante">Equipo visitante</label>
-            <input type="text" id="visitante" placeholder="Ej: Los Palos" required maxlength="30">
+            <input type="text" id="visitante" list="listaEquipos" placeholder="Ej: Los Palos Juvenil" required maxlength="30">
           </div>
         </div>
+        <datalist id="listaEquipos"></datalist>
 
         <div class="fila-doble">
           <div class="campo">
@@ -157,6 +170,36 @@
         <div class="campo">
           <label for="sede">Sede / Lugar</label>
           <input type="text" id="sede" placeholder="Ej: Estadio Municipal de Nueva Paz" required maxlength="50">
+        </div>
+
+        <div class="bloque-alineacion">
+          <div class="alineacion-cabecera">
+            <h4>👕 Alineación local <span id="contadorLineupLocal" class="contador-lineup">0</span></h4>
+            <button type="button" class="btn-mini" id="btnAddLocal">＋ Añadir jugador</button>
+          </div>
+          <div id="lineupLocal" class="lineup"></div>
+          <p class="aviso" id="avisoLocal">Escribe el nombre del equipo local para cargar sus jugadores.</p>
+        </div>
+
+        <div class="bloque-alineacion">
+          <div class="alineacion-cabecera">
+            <h4>👕 Alineación visitante <span id="contadorLineupVisitante" class="contador-lineup">0</span></h4>
+            <button type="button" class="btn-mini" id="btnAddVisitante">＋ Añadir jugador</button>
+          </div>
+          <div id="lineupVisitante" class="lineup"></div>
+          <p class="aviso" id="avisoVisitante">Escribe el nombre del equipo visitante para cargar sus jugadores.</p>
+        </div>
+
+        <div class="bloque-goleadores">
+          <h4 id="tituloGolesLocal">⚽ Goles de local</h4>
+          <div id="goleadoresLocal" class="goleadores"></div>
+          <p class="aviso" id="avisoGolesLocal">Sin goles para este equipo.</p>
+        </div>
+
+        <div class="bloque-goleadores">
+          <h4 id="tituloGolesVisitante">⚽ Goles de visitante</h4>
+          <div id="goleadoresVisitante" class="goleadores"></div>
+          <p class="aviso" id="avisoGolesVisitante">Sin goles para este equipo.</p>
         </div>
 
         <div class="form-acciones">
