@@ -1,0 +1,89 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  color: #222;
+  margin: 0;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+body.oscuro {
+  background: #121212;
+  color: #f1f1f1;
+}
+
+.tarjeta {
+  background: white;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+body.oscuro .tarjeta {
+  background: #1e1e1e;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: #28a745;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 22px;
+  color: #0b57d0;
+}
+
+body.oscuro h1 {
+  color: #8ab4f8;
+}
+
+ul {
+  list-style-position: inside;
+  padding: 0;
+  line-height: 1.8;
+  text-align: left;
+  display: inline-block;
+}
+
+button {
+  background: #007bff;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 8px 4px 0;
+}
+
+button:active {
+  background: #0056b3;
+}
+
+#contador {
+  font-weight: bold;
+  margin-top: 12px;
+  color: #28a745;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+body.oscuro a {
+  color: #8ab4f8;
+}
