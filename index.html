@@ -1,41 +1,83 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi primera web</title>
+  <title>José García | Desarrollador Web</title>
   <style>
-  body {
-    font-family: Arial, sans-serif;
-    background: #f0f4f8;
-    text-align: center;
-    padding: 30px 20px;
-    color: #222;
-  }
-  ul {
-    list-style-position: inside; /* Mete las bolitas dentro del centrado */
-    padding: 0;
-    line-height: 1.8;
-  }
-  button {
-    background: #007bff;
-    color: white;
-    padding: 12px 24px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    margin-top: 15px;
-  }
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+    }
+    .tarjeta {
+      background: white;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 {
+      font-size: 24px;
+      color: #0b57d0;
+    }
+    ul {
+      list-style-position: inside;
+      padding: 0;
+      line-height: 1.8;
+      text-align: left;
+      display: inline-block;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:active {
+      background: #0056b3;
+    }
+    .oculto {
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <h1 id="saludo">Hola, soy futuro desarrollador web</h1>
-  <p>Estoy aprendiendo desde mi móvil.</p>
-  <ul>
-  <li>HTML básico</li>
-  <li>CSS básico</li>
-  <li>JavaScript básico</li>
-  </ul>
-  <button onclick="document.getElementById('saludo').innerText = '¡Ya sé modificar la página con JavaScript!'">
-  Haz clic
-  </button>
+  <div class="tarjeta">
+    <h1 id="saludo">Hola, soy José García</h1>
+    <p>Desarrollador Web en formación desde Cuba 🇨🇺</p>
+
+    <h3>Lo que estoy aprendiendo:</h3>
+    <ul>
+      <li>HTML básico</li>
+      <li>CSS básico</li>
+      <li>JavaScript básico</li>
+    </ul>
+
+    <button onclick="cambiarEstado()">Ver mensaje</button>
+
+    <p id="mensaje" class="oculto">
+      ¡Ya domino eventos y lógica básica en JavaScript!
+    </p>
+  </div>
+
+  <script>
+    function cambiarEstado() {
+      const parrafo = document.getElementById("mensaje");
+      if (parrafo.classList.contains("oculto")) {
+        parrafo.classList.remove("oculto");
+      } else {
+        parrafo.classList.add("oculto");
+      }
+    }
+  </script>
+</body>
+</html>
