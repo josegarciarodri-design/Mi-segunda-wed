@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mi primera web</title>
+</head>
+<body>
+  <h1>Hola, soy futuro desarrollador web</h1>
+  <p>Estoy aprendiendo desde mi móvil.</p>
+  <button>Haz clic</button>
+</body>
+</html>
