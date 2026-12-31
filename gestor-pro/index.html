@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GestorPro | Ventas e Inventario</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Barra superior -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">GP</span>
+        <div>
+          <strong>GestorPro</strong>
+          <small>Ventas e Inventario</small>
+        </div>
+      </div>
+      <button id="btnTema" class="icon-btn" title="Tema">🌙</button>
+    </header>
+
+    <!-- Navegación (se adapta a móvil) -->
+    <nav class="tabs" id="tabs">
+      <button class="tab activo" data-vista="dashboard">📊 Panel</button>
+      <button class="tab" data-vista="pos">🛒 Vender</button>
+      <button class="tab" data-vista="inventario">📦 Inventario</button>
+      <button class="tab" data-vista="ventas">🧾 Ventas</button>
+    </nav>
+
+    <main class="contenido">
+      <!-- VISTA DASHBOARD -->
+      <section id="vista-dashboard" class="vista activa">
+        <h2>Resumen del negocio</h2>
+        <div class="kpis">
+          <div class="kpi">
+            <span>Ventas de hoy</span>
+            <strong id="kpiVentasHoy">$0.00</strong>
+          </div>
+          <div class="kpi">
+            <span>Total productos</span>
+            <strong id="kpiProductos">0</strong>
+          </div>
+          <div class="kpi">
+            <span>Stock bajo</span>
+            <strong id="kpiStockBajo">0</strong>
+          </div>
+          <div class="kpi">
+            <span>Ingresos totales</span>
+            <strong id="kpiIngresos">$0.00</strong>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>⚠️ Alertas de inventario</h3>
+          <div id="listaAlertas" class="lista-alertas"></div>
+        </div>
+
+        <div class="panel">
+          <h3>🔥 Productos más vendidos</h3>
+          <div id="topProductos" class="lista-top"></div>
+        </div>
+      </section>
+
+      <!-- VISTA PUNTO DE VENTA -->
+      <section id="vista-pos" class="vista">
+        <h2>Punto de venta</h2>
+        <div class="pos-grid">
+          <div class="panel">
+            <h3>Productos disponibles</h3>
+            <input type="search" id="buscarPos" placeholder="Buscar producto...">
+            <div id="listaPosProductos" class="pos-productos"></div>
+          </div>
+
+          <div class="panel">
+            <h3>🛒 Carrito</h3>
+            <div id="carritoItems" class="carrito-items"></div>
+            <div class="carrito-total">
+              <span>Total</span>
+              <strong id="carritoTotal">$0.00</strong>
+            </div>
+            <button id="btnCobrar" class="btn-primario">Registrar venta</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA INVENTARIO -->
+      <section id="vista-inventario" class="vista">
+        <h2>Inventario</h2>
+        <form id="formProducto" class="form-grid">
+          <input type="hidden" id="prodId">
+          <input type="text" id="prodNombre" placeholder="Nombre del producto *" required maxlength="40">
+          <input type="text" id="prodCategoria" placeholder="Categoría (ej. Bebidas)" maxlength="25">
+          <input type="number" id="prodPrecio" placeholder="Precio venta *" min="0" step="0.01" required>
+          <input type="number" id="prodStock" placeholder="Stock inicial *" min="0" step="1" required>
+          <div class="form-botones">
+            <button type="submit" class="btn-primario" id="btnGuardarProd">Guardar producto</button>
+            <button type="button" class="btn-secundario" id="btnCancelarProd">Limpiar</button>
+          </div>
+        </form>
+
+        <div class="tabla-wrap">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Cat.</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaInventario"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VISTA VENTAS -->
+      <section id="vista-ventas" class="vista">
+        <h2>Historial de ventas</h2>
+        <div class="acciones-fila">
+          <button id="btnExportarVentas" class="btn-secundario">⬇️ Exportar CSV</button>
+          <button id="btnVaciarVentas" class="btn-peligro">Borrar ventas</button>
+        </div>
+        <div id="listaVentas" class="lista-ventas"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>GestorPro · Proyecto de portafolio por José García · <a href="../index.html">Volver al portafolio</a></p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
