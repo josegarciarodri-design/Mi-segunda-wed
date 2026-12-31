@@ -4,13 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b57d0">
-  <title>GestorPro | Ventas, Inventario, Fiados y Reportes</title>
+  <title>GestorPro | Sistema de Ventas</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
+
+  <!-- LOGIN -->
+  <div id="pantallaLogin" class="login-screen">
+    <div class="login-card">
+      <span class="logo logo-grande">GP</span>
+      <h2>GestorPro</h2>
+      <p>Inicia sesión para continuar</p>
+      <label>Usuario
+        <select id="loginUsuario"></select>
+      </label>
+      <label>PIN
+        <input type="password" id="loginPin" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">
+      </label>
+      <button id="btnLogin" class="btn-primario">Entrar</button>
+      <p id="loginError" class="login-error oculto">PIN incorrecto.</p>
+      <p class="login-hint">Demo: <strong>admin</strong> PIN 1234 · <strong>cajero</strong> PIN 0000</p>
+    </div>
+  </div>
+
+  <div class="app oculto" id="appPrincipal">
     <header class="topbar">
       <div class="brand">
         <span class="logo">GP</span>
@@ -20,8 +39,10 @@
         </div>
       </div>
       <div class="top-actions">
+        <span id="badgeUsuario" class="user-badge" title="Usuario">👤</span>
         <button id="btnInstalar" class="icon-btn oculto" title="Instalar app">⬇️</button>
         <button id="btnTema" class="icon-btn" title="Tema">🌙</button>
+        <button id="btnLogout" class="icon-btn" title="Cerrar sesión">⏻</button>
       </div>
     </header>
 
@@ -32,6 +53,7 @@
       <button class="tab" data-vista="ventas">🧾 Ventas</button>
       <button class="tab" data-vista="fiados">💳 Fiados</button>
       <button class="tab" data-vista="clientes">👥 Clientes</button>
+      <button class="tab" data-vista="caja">💼 Caja</button>
       <button class="tab" data-vista="reportes">📈 Reportes</button>
     </nav>
 
@@ -68,7 +90,7 @@
           <div id="topProductos" class="lista-top"></div>
         </div>
 
-        <div class="panel">
+        <div class="panel solo-admin">
           <h3>⚙️ Configuración del negocio</h3>
           <form id="formConfig" class="form-grid">
             <input type="text" id="cfgNegocio" placeholder="Nombre del negocio" maxlength="40" required>
@@ -78,7 +100,7 @@
           </form>
         </div>
 
-        <div class="panel">
+        <div class="panel solo-admin">
           <h3>💾 Copia de seguridad</h3>
           <div class="acciones-fila">
             <button id="btnBackup" class="btn-secundario">⬇️ Exportar backup (JSON)</button>
@@ -87,13 +109,13 @@
               <input type="file" id="inputBackup" accept=".json,application/json" hidden>
             </label>
           </div>
-          <p class="ayuda">Guarda el archivo JSON en tu móvil o Google Drive. Así no pierdes productos, ventas, clientes, fiados ni gastos si cambias de teléfono o borras datos del navegador.</p>
         </div>
       </section>
 
       <!-- POS -->
       <section id="vista-pos" class="vista">
         <h2>Punto de venta</h2>
+        <p id="avisoSinTurno" class="aviso-turno oculto">⚠️ No hay un turno abierto. Ve a <strong>💼 Caja</strong> para iniciar uno.</p>
         <div class="pos-grid">
           <div class="panel">
             <h3>Productos disponibles</h3>
@@ -137,7 +159,7 @@
       <!-- INVENTARIO -->
       <section id="vista-inventario" class="vista">
         <h2>Inventario</h2>
-        <form id="formProducto" class="form-grid">
+        <form id="formProducto" class="form-grid solo-admin">
           <input type="hidden" id="prodId">
           <input type="text" id="prodNombre" placeholder="Nombre del producto *" required maxlength="40">
           <input type="text" id="prodCategoria" placeholder="Categoría (ej. Bebidas)" maxlength="25">
@@ -157,7 +179,7 @@
                 <th>Cat.</th>
                 <th>Precio</th>
                 <th>Stock</th>
-                <th>Acciones</th>
+                <th class="solo-admin">Acciones</th>
               </tr>
             </thead>
             <tbody id="tablaInventario"></tbody>
@@ -168,7 +190,12 @@
       <!-- VENTAS -->
       <section id="vista-ventas" class="vista">
         <h2>Historial de ventas</h2>
-        <div class="acciones-fila">
+        <div class="filtro-fechas">
+          <label>Desde <input type="date" id="ventasDesde"></label>
+          <label>Hasta <input type="date" id="ventasHasta"></label>
+          <button id="btnLimpiarFechas" class="btn-secundario">Limpiar</button>
+        </div>
+        <div class="acciones-fila solo-admin">
           <button id="btnExportarVentas" class="btn-secundario">⬇️ Exportar CSV</button>
           <button id="btnVaciarVentas" class="btn-peligro">Borrar ventas</button>
         </div>
@@ -178,6 +205,9 @@
       <!-- FIADOS -->
       <section id="vista-fiados" class="vista">
         <h2>Cuentas por cobrar (Fiados)</h2>
+        <div class="acciones-fila">
+          <button id="btnNuevaDeuda" class="btn-primario btn-auto">＋ Anotar deuda manual</button>
+        </div>
         <div class="acciones-fila">
           <button id="btnFiltroPendientes" class="btn-secundario activo-filtro">Pendientes</button>
           <button id="btnFiltroTodos" class="btn-secundario">Todos</button>
@@ -192,7 +222,7 @@
           <input type="hidden" id="cliId">
           <input type="text" id="cliNombre" placeholder="Nombre del cliente *" required maxlength="40">
           <input type="text" id="cliTelefono" placeholder="Teléfono / WhatsApp" maxlength="25">
-          <input type="text" id="cliNotas" placeholder="Notas (ej. mayorista, dirección)" maxlength="60">
+          <input type="text" id="cliNotas" placeholder="Notas (ej. mayorista)" maxlength="60">
           <div class="form-botones">
             <button type="submit" class="btn-primario" id="btnGuardarCli">Guardar cliente</button>
             <button type="button" class="btn-secundario" id="btnCancelarCli">Limpiar</button>
@@ -206,11 +236,35 @@
                 <th>Cliente</th>
                 <th>Teléfono</th>
                 <th>Notas</th>
-                <th>Acciones</th>
+                <th class="solo-admin">Acciones</th>
               </tr>
             </thead>
             <tbody id="tablaClientes"></tbody>
           </table>
+        </div>
+      </section>
+
+      <!-- CAJA -->
+      <section id="vista-caja" class="vista">
+        <h2>Caja y turnos</h2>
+        <div id="bloqueCajaAbierta" class="panel">
+          <h3 id="tituloTurno">Sin turno abierto</h3>
+          <p id="infoTurno" class="ayuda">Abre un turno para comenzar a vender.</p>
+          <form id="formAbrirTurno" class="form-grid">
+            <input type="number" id="fondoInicial" placeholder="Fondo inicial en caja *" min="0" step="0.01" value="0" required>
+            <button type="submit" class="btn-primario">Abrir turno</button>
+          </form>
+        </div>
+
+        <div id="bloqueCajaTurno" class="panel oculto">
+          <h3>🔒 Turno en curso</h3>
+          <div id="resumenTurnoAbierto" class="lista-top"></div>
+          <button id="btnCerrarTurno" class="btn-peligro">Cerrar turno y ver resumen</button>
+        </div>
+
+        <div class="panel solo-admin">
+          <h3>📜 Historial de turnos cerrados</h3>
+          <div id="listaTurnosCerrados" class="lista-ventas"></div>
         </div>
       </section>
 
@@ -239,8 +293,8 @@
         <div class="panel">
           <h3>💸 Registrar gasto</h3>
           <form id="formGasto" class="form-grid">
-            <input type="text" id="gasDesc" placeholder="Descripción (ej. compra de mercancía) *" required maxlength="50">
-            <input type="text" id="gasCat" placeholder="Categoría (ej. Compras, Alquiler)" maxlength="25">
+            <input type="text" id="gasDesc" placeholder="Descripción *" required maxlength="50">
+            <input type="text" id="gasCat" placeholder="Categoría" maxlength="25">
             <input type="number" id="gasMonto" placeholder="Monto *" min="0.01" step="0.01" required>
             <div class="form-botones">
               <button type="submit" class="btn-primario">Guardar gasto</button>
@@ -262,7 +316,7 @@
     </main>
 
     <footer class="footer">
-      <p>GestorPro v3 PWA · Proyecto de portafolio por José García · <a href="../index.html">Volver al portafolio</a></p>
+      <p>GestorPro v4 · Proyecto de portafolio por José García · <a href="../index.html">Volver al portafolio</a></p>
     </footer>
   </div>
 
@@ -275,6 +329,23 @@
         <button type="button" class="btn-secundario" id="btnImprimirTicket">🖨️ Imprimir / PDF</button>
         <button type="button" class="btn-peligro" id="btnCerrarTicket">Cerrar</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL NUEVA DEUDA MANUAL -->
+  <div id="modalDeuda" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-contenido">
+      <h3>Anotar deuda manual</h3>
+      <form id="formDeudaManual" class="form-grid form-una-col">
+        <input type="text" id="dmCliente" placeholder="Nombre del cliente *" maxlength="40" required>
+        <input type="text" id="dmTelefono" placeholder="Teléfono (opcional)" maxlength="25">
+        <input type="number" id="dmMonto" placeholder="Monto de la deuda *" min="0.01" step="0.01" required>
+        <input type="text" id="dmMotivo" placeholder="Motivo (ej. préstamo, venta anterior)" maxlength="60">
+        <div class="form-botones">
+          <button type="submit" class="btn-primario">Guardar deuda</button>
+          <button type="button" class="btn-secundario" id="btnCancelarDeuda">Cancelar</button>
+        </div>
+      </form>
     </div>
   </div>
 
